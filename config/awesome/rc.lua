@@ -31,6 +31,7 @@ local util = require("util")
 
 --local xproperties = require("xproperties")
 local volume_widget = require("awesome-wm-widgets.volume-widget.volume")
+local crypto = require("crypto")
 
 local client_stats = { "above", "below", "border_color", "border_width", "callback", "class", "client_shape_bounding", "client_shape_clip", "content",
   "dockable", "first_tag", "floating", "focus", "focusable", "fullscreen", "height", "hidden", "honor_padding",
@@ -304,21 +305,11 @@ screen.connect_signal("request::desktop_decoration", function(s)
       awful.tag.find_by_name(screen[s.index], "1"))
     awful.layout.set(awful.layout.layouts[2],
       awful.tag.find_by_name(screen[s.index], "7"))
-    s.solusd = wibox.widget.textbox()
-    s.solusd:set_markup("sol")
-    s.linkusd = wibox.widget.textbox()
-    s.linkusd:set_markup("link")
   elseif s.index == 3 then
     awful.layout.set(awful.layout.layouts[2],
       awful.tag.find_by_name(screen[s.index], "1"))
     awful.layout.set(awful.layout.layouts[2],
       awful.tag.find_by_name(screen[s.index], "9"))
-    s.btcusd = wibox.widget.textbox()
-    s.btcusd:set_markup("btc")
-    s.paxgusd = wibox.widget.textbox()
-    s.paxgusd:set_markup("paxg")
-    s.ethusd = wibox.widget.textbox()
-    s.ethusd:set_markup("eth")
   end
 
   -- Create a promptbox for each screen
@@ -473,19 +464,7 @@ screen.connect_signal("request::desktop_decoration", function(s)
       },
       screen = 1,
       widget = awful.widget.only_on_screen },
-      { { layout = wibox.layout.fixed.horizontal,
-        s.btcusd,
-        s.paxgusd,
-        s.ethusd,
-        s.rspace, },
-      screen = 3,
-      widget = awful.widget.only_on_screen, },
-      { { layout = wibox.layout.fixed.horizontal,
-        s.solusd,
-        s.linkusd,
-        s.rspace, },
-      screen = 2,
-      widget = awful.widget.only_on_screen, },
+      crypto.widget(s, s.rspace),
       { { id = "clock",
         format = "%c",
         timezone = "America/Chicago",
@@ -553,15 +532,6 @@ screen.connect_signal("request::desktop_decoration", function(s)
   -- Register every lock-modifier variant so it fires regardless of NumLock/CapsLock.
   for _, b in ipairs(s.fmtbutt) do
     s.clb[#s.clb + 1] = b
-  end
-
-  if s.index == 3 then
-    s.btcusd:set_markup("<span background='#002B36' color='#839496'> btc </span>")
-    s.paxgusd:set_markup("<span background='#002B36' color='#839496'> paxg </span>")
-    s.ethusd:set_markup("<span background='#002B36' color='#839496'> eth </span>")
-  elseif s.index == 2 then
-    s.solusd:set_markup("<span background='#002B36' color='#839496'> sol </span>")
-    s.linkusd:set_markup("<span background='#002B36' color='#839496'> link </span>")
   end
 end)
 -- }}}
